@@ -1,0 +1,238 @@
+{
+  "schemaVersion": "1.0",
+  "checkedAt": "2026-10-08",
+  "countryCode": "PL",
+  "comparisonScope": "Składnik energii czynnej G11, PLN/kWh brutto. Nie jest to całkowity koszt rachunku ani ranking ofert dostępnych pod każdym adresem.",
+  "nullMeaning": "Niezweryfikowane lub niewskazane w źródle; nie oznacza zera.",
+  "suppliers": [
+    {
+      "id": "pge",
+      "name": "PGE Obrót",
+      "officialUrl": "https://www.gkpge.pl/",
+      "pricingUrl": "https://www.gkpge.pl/dla-domu/oferta/oferta-taryfowa",
+      "dynamicUrl": "https://www.gkpge.pl/dla-domu/oferta/dynamiczna-energia-z-pge",
+      "offerTypes": [
+        "tariff_G",
+        "dynamic"
+      ],
+      "disclosure": "G11: sama energia z VAT i akcyzą, bez dystrybucji. Warunki dostępności zależą od umowy i OSD. Dokument ceny odczytano z indeksu oficjalnego PDF; bezpośredni odczyt blokuje ochrona witryny.",
+      "verifiedPrices": [
+        {
+          "commodity": "electricity",
+          "tariff": "G11",
+          "timeBand": "all_day",
+          "value": 0.6189,
+          "currency": "PLN",
+          "unit": "kWh",
+          "vatBasis": "VAT_included",
+          "vatRate": 0.23,
+          "exciseIncluded": true,
+          "priceComponent": "active_energy_only",
+          "distributionIncluded": false,
+          "monthlySupplierFee": null,
+          "monthlySupplierFeeCurrency": "PLN",
+          "monthlySupplierFeeVatBasis": null,
+          "effectiveFrom": "2026-01-01",
+          "effectiveTo": "2026-12-31",
+          "sourceUrl": "https://www.gkpge.pl/content/download/eff267b4dc1a772fdca0ca743e12821a/file/ceny-ze-energie-elektryczna-dla-taryfy-dla-energii-elektrycznej-dla-odbiorcow-z-grup-taryfowych-g-zatwierdzone-przez-prezesa-ure-na-okres-od-1-stycznia-2026-do-31-grudnia-2026.pdf?inLanguage=pol-PL&version=3&contentId=197479",
+          "checkedAt": "2026-10-08",
+          "evidenceType": "official_document_search_index"
+        }
+      ]
+    },
+    {
+      "id": "tauron",
+      "name": "TAURON Sprzedaż",
+      "officialUrl": "https://www.tauron.pl/",
+      "pricingUrl": "https://www.tauron.pl/dla-domu/prad/taryfa-sprzedawcy",
+      "dynamicUrl": "https://www.tauron.pl/dla-domu/prad/prad-z-usluga/ceny-dynamiczne",
+      "offerTypes": [
+        "tariff_G",
+        "dynamic"
+      ],
+      "disclosure": "G11: sama energia, bez dystrybucji. Cenę brutto obliczono z taryfy URE: (0,4970 + 0,0050 akcyzy) × 1,23. Taryfa dla umowy kompleksowej na obszarze TAURON Dystrybucja. Odrębna od TAURON Sprzedaż GZE.",
+      "verifiedPrices": [
+        {
+          "commodity": "electricity",
+          "tariff": "G11",
+          "timeBand": "all_day",
+          "value": 0.6175,
+          "currency": "PLN",
+          "unit": "kWh",
+          "vatBasis": "VAT_included",
+          "vatRate": 0.23,
+          "exciseIncluded": true,
+          "priceComponent": "active_energy_only",
+          "distributionIncluded": false,
+          "monthlySupplierFee": 0,
+          "monthlySupplierFeeCurrency": "PLN",
+          "monthlySupplierFeeVatBasis": "VAT_included",
+          "effectiveFrom": "2026-01-01",
+          "effectiveTo": "2026-12-31",
+          "sourceUrl": "https://bip.ure.gov.pl/download/3/20340/TauronSprzedaz.pdf",
+          "checkedAt": "2026-10-08",
+          "evidenceType": "derived_from_official_tariff",
+          "sourceValue": 0.497,
+          "sourceVatBasis": "VAT_and_excise_excluded",
+          "calculation": "round((0.4970 + 0.0050) * 1.23, 4)",
+          "taxSourceUrl": "https://www.tauron.pl/dla-domu/prad/taryfa-sprzedawcy",
+          "monthlySupplierFeeSourceUrl": "https://www.tauron.pl/dla-domu/prad/taryfa-sprzedawcy"
+        }
+      ]
+    },
+    {
+      "id": "enea",
+      "name": "Enea",
+      "officialUrl": "https://www.enea.pl/",
+      "pricingUrl": "https://www.enea.pl/dla-domu/oferta/taryfy-zatwierdzone",
+      "dynamicUrl": "https://www.enea.pl/ceny-dynamiczne",
+      "offerTypes": [
+        "tariff_G",
+        "dynamic"
+      ],
+      "disclosure": "G11 Dzień i noc: sama energia z VAT 23% i akcyzą, bez dystrybucji. Taryfa dotyczy wskazanych w dokumencie klientów w sieci Enea Operator; oferta rynkowa może mieć inne opłaty.",
+      "verifiedPrices": [
+        {
+          "commodity": "electricity",
+          "tariff": "G11",
+          "timeBand": "all_day",
+          "value": 0.6187,
+          "currency": "PLN",
+          "unit": "kWh",
+          "vatBasis": "VAT_included",
+          "vatRate": 0.23,
+          "exciseIncluded": true,
+          "priceComponent": "active_energy_only",
+          "distributionIncluded": false,
+          "monthlySupplierFee": null,
+          "monthlySupplierFeeCurrency": "PLN",
+          "monthlySupplierFeeVatBasis": null,
+          "effectiveFrom": "2026-01-01",
+          "effectiveTo": "2026-12-31",
+          "sourceUrl": "https://www.enea.pl/media/6667/taryfa-g-2026.pdf",
+          "checkedAt": "2026-10-08",
+          "evidenceType": "official_document"
+        }
+      ]
+    },
+    {
+      "id": "energa",
+      "name": "Energa Obrót",
+      "officialUrl": "https://www.energa.pl/",
+      "pricingUrl": "https://www.energa.pl/energa/dom/obsluga/taryfy-i-cenniki",
+      "dynamicUrl": "https://www.energa.pl/dom/oferty/oferta-dynamiczna-dla-domu",
+      "offerTypes": [
+        "tariff_G",
+        "dynamic"
+      ],
+      "disclosure": "G11 Podstawowa: sama energia z VAT 23% i akcyzą, bez dystrybucji. Taryfa dla klientów w sieci Energa Operator. Oferty dynamiczne mają oddzielne zasady i opłaty handlowe.",
+      "verifiedPrices": [
+        {
+          "commodity": "electricity",
+          "tariff": "G11",
+          "timeBand": "all_day",
+          "value": 0.6172,
+          "currency": "PLN",
+          "unit": "kWh",
+          "vatBasis": "VAT_included",
+          "vatRate": 0.23,
+          "exciseIncluded": true,
+          "priceComponent": "active_energy_only",
+          "distributionIncluded": false,
+          "monthlySupplierFee": null,
+          "monthlySupplierFeeCurrency": "PLN",
+          "monthlySupplierFeeVatBasis": null,
+          "effectiveFrom": "2026-01-01",
+          "effectiveTo": null,
+          "sourceUrl": "https://www.energa.pl/dam/jcr:1f730159-7aab-4815-8a17-e0f6f0a6a223/Taryfa%20ENERGA-OBR%C3%93T%20SA%20dla%20energii%20elektrycznej%20dla%20odbiorc%C3%B3w%20z%20grup%20taryfowych%20G%20obowi%C4%85zuj%C4%85ca%20od%201%20stycznia%202026%20roku.pdf",
+          "checkedAt": "2026-10-08",
+          "evidenceType": "official_document"
+        }
+      ]
+    },
+    {
+      "id": "eon",
+      "name": "E.ON Polska",
+      "officialUrl": "https://eon.pl/",
+      "pricingUrl": "https://eon.pl/taryfa",
+      "dynamicUrl": "https://eon.pl/dla-domu/oferta/energia-elektryczna/domowa-energia-pod-kontrola",
+      "offerTypes": [
+        "tariff_G",
+        "dynamic",
+        "fixed_price_offer"
+      ],
+      "fixedPriceUrl": "https://staleceny.eon.pl/",
+      "disclosure": "G11 Najprostsza dla Ciebie: 0,6212 zł/kWh brutto oraz 16,27 zł/mies. opłaty handlowej. Bez dystrybucji. Ta taryfa dotyczy sieci Stoen Operator; nie jest taryfą zatwierdzoną przez URE.",
+      "verifiedPrices": [
+        {
+          "commodity": "electricity",
+          "tariff": "G11",
+          "timeBand": "all_day",
+          "value": 0.6212,
+          "currency": "PLN",
+          "unit": "kWh",
+          "vatBasis": "VAT_included",
+          "vatRate": 0.23,
+          "exciseIncluded": null,
+          "priceComponent": "active_energy_only",
+          "distributionIncluded": false,
+          "monthlySupplierFee": 16.27,
+          "monthlySupplierFeeCurrency": "PLN",
+          "monthlySupplierFeeVatBasis": "VAT_included",
+          "effectiveFrom": "2026-01-01",
+          "effectiveTo": null,
+          "sourceUrl": "https://eon.pl/-/media/Eon/Dokumenty/Dla-domu/Taryfa-energii-elektrycznej-EON-Polska-SA-dla-Grup-taryfowych-G--obowizuje-od-dnia-01_01_2026.ashx",
+          "checkedAt": "2026-10-08",
+          "evidenceType": "official_document"
+        }
+      ]
+    },
+    {
+      "id": "tauron-gze",
+      "name": "TAURON Sprzedaż GZE",
+      "officialUrl": "https://www.tauron.pl/",
+      "pricingUrl": "https://www.tauron.pl/dla-domu/prad/taryfa-sprzedawcy",
+      "offerTypes": [
+        "tariff_G"
+      ],
+      "disclosure": "Odrębna spółka i taryfa: G11 ma stawkę 0,6187 zł/kWh brutto oraz stały składnik ceny energii 10,46 zł/mies., bez dystrybucji. Nie należy utożsamiać tej taryfy z TAURON Sprzedaż.",
+      "verifiedPrices": [
+        {
+          "commodity": "electricity",
+          "tariff": "G11",
+          "timeBand": "all_day",
+          "value": 0.6187,
+          "currency": "PLN",
+          "unit": "kWh",
+          "vatBasis": "VAT_included",
+          "vatRate": 0.23,
+          "exciseIncluded": true,
+          "priceComponent": "active_energy_only",
+          "distributionIncluded": false,
+          "monthlySupplierFee": 10.46,
+          "monthlySupplierFeeCurrency": "PLN",
+          "monthlySupplierFeeVatBasis": "VAT_included",
+          "effectiveFrom": "2026-01-01",
+          "effectiveTo": null,
+          "sourceUrl": "https://www.tauron.pl/-/media/offer-documents/dokumenty-do-taryfy/taryfa-dokumenty/taryfa-sprzedawcy/gze-1-01-2021/20220201-gze-taryfa-sprzeda%C5%BC-gze-g-k-www.ashx",
+          "checkedAt": "2026-10-08",
+          "evidenceType": "official_document",
+          "monthlySupplierFeeLabel": "Stały składnik ceny energii"
+        }
+      ]
+    },
+    {
+      "id": "pstryk",
+      "name": "Pstryk",
+      "officialUrl": "https://pstryk.pl/",
+      "pricingUrl": "https://pstryk.pl/",
+      "dynamicUrl": "https://pstryk.pl/",
+      "offerTypes": [
+        "dynamic"
+      ],
+      "disclosure": "Oferta dynamiczna. Cena zależy od okresu dostawy i warunków umowy. Nie publikujemy fikcyjnej stawki. Bezpłatne API wymaga odrębnych ustaleń dla komercyjnego wykorzystania i redystrybucji danych.",
+      "verifiedPrices": [],
+      "apiTermsUrl": "https://pstryk.pl/regulamin-api"
+    }
+  ]
+}

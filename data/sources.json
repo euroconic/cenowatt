@@ -1,0 +1,263 @@
+{
+  "sources": [
+    {
+      "id": "ec_oil_bulletin",
+      "provider": "European Commission",
+      "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+      "downloadUrl": "https://energy.ec.europa.eu/document/download/264c2d0f-f161-4ea3-a777-78faae59bea0_en?filename=Weekly+Oil+Bulletin+Weekly+prices+with+Taxes+-+2026-09-21.xlsx",
+      "retrievedAt": "2026-10-08T20:35:23.916396+00:00",
+      "observationDate": "2026-10-05",
+      "publicationDate": "2026-10-08",
+      "granularity": "national_average",
+      "live": false,
+      "sha256": "caf597685a68ea265e7e671715622b71b7402de069d21477331ea196f8f6a3c0",
+      "transform": "EUR per 1000 litres divided by 1000; source precision retained; no FX conversion",
+      "reuseNotice": "https://commission.europa.eu/legal-notice_en"
+    },
+    {
+      "id": "eurostat_electricity",
+      "provider": "Eurostat",
+      "dataset": "nrg_pc_204",
+      "doi": "https://doi.org/10.2908/NRG_PC_204",
+      "apiUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_204?lang=en&freq=S&siec=E7000&nrg_cons=KWH2500-4999&tax=I_TAX&currency=EUR&unit=KWH&time=2026-S1",
+      "sourceUpdatedAt": "2026-10-08T23:00:00+0200",
+      "dimensions": {
+        "freq": "S",
+        "siec": "E7000",
+        "nrg_cons": "KWH2500-4999",
+        "tax": "I_TAX",
+        "currency": "EUR",
+        "unit": "KWH",
+        "time": "2026-S1"
+      },
+      "unit": "EUR/kWh",
+      "taxBasis": "all_taxes_and_levies_included",
+      "consumerBand": "KWH2500-4999",
+      "retrievedAt": "2026-10-08T20:44:44.085727+00:00",
+      "granularity": "household_semester_average",
+      "live": false,
+      "reuseNotice": "https://ec.europa.eu/eurostat/help/copyright-notice"
+    },
+    {
+      "id": "eurostat_gas",
+      "provider": "Eurostat",
+      "dataset": "nrg_pc_202",
+      "doi": "https://doi.org/10.2908/NRG_PC_202",
+      "apiUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_202?lang=en&freq=S&siec=G3000&nrg_cons=GJ20-199&tax=I_TAX&currency=EUR&unit=KWH&time=2026-S1",
+      "sourceUpdatedAt": "2026-10-07T23:00:00+0200",
+      "dimensions": {
+        "freq": "S",
+        "siec": "G3000",
+        "nrg_cons": "GJ20-199",
+        "tax": "I_TAX",
+        "currency": "EUR",
+        "unit": "KWH",
+        "time": "2026-S1"
+      },
+      "unit": "EUR/kWh",
+      "taxBasis": "all_taxes_and_levies_included",
+      "consumerBand": "GJ20-199",
+      "retrievedAt": "2026-10-08T20:44:44.085727+00:00",
+      "granularity": "household_semester_average",
+      "live": false,
+      "reuseNotice": "https://ec.europa.eu/eurostat/help/copyright-notice"
+    },
+    {
+      "id": "pse_rce",
+      "provider": "Polskie Sieci Elektroenergetyczne S.A.",
+      "url": "https://raporty.pse.pl/report/rce-pln",
+      "apiUrl": "https://api.raporty.pse.pl/api/rce-pln?$filter=business_date+eq+%272026-10-08%27&$first=200",
+      "observationDate": "2026-10-08",
+      "retrievedAt": "2026-10-08T20:55:34.633256+00:00",
+      "live": false,
+      "unit": "PLN/MWh",
+      "exportUrl": "/cenowatt/data/rce-snapshot.json",
+      "provenance": {
+        "rawFile": "/cenowatt/data/raw/rce-pse-2026-10-08.json",
+        "sha256": "751c8d43f8121a99c85d21c1a8c3d39a4a267413f51e7fca11064b8671a814bd",
+        "field": "rce_pln",
+        "timeMethod": "PSE dtime_utc is interval end; start derived by subtracting 15 minutes. Zoned local boundaries from Europe/Warsaw.",
+        "transformations": "UTC time normalization, local period boundaries, PLN/MWh divided by1000 for PLN/kWh, equal-interval min/max/mean. Raw numeric price unchanged.",
+        "attribution": "Informacja pozyskana od PSE S.A., stan pobrania 2026-10-08, przetworzona w części: czas, jednostka prezentacji i statystyki.",
+        "termsUrl": "https://www.pse.pl/bip/ponowne-wykorzystanie-informacji-publicznej",
+        "rightsStatus": "PSE general reuse conditions found; explicit application to API and any third-party restrictions should be confirmed before commercial automated redistribution."
+      }
+    },
+    {
+      "id": "polish_suppliers",
+      "provider": "Official supplier tariff publications",
+      "checkedAt": "2026-10-08",
+      "live": false,
+      "exportUrl": "/cenowatt/data/suppliers-poland.json",
+      "scope": "Składnik energii czynnej G11, PLN/kWh brutto. Nie jest to całkowity koszt rachunku ani ranking ofert dostępnych pod każdym adresem."
+    },
+    {
+      "id": "polish_grants",
+      "provider": "NFOŚiGW and Ministry of Finance official programme information",
+      "checkedAt": "2026-10-08",
+      "live": false,
+      "exportUrl": "/cenowatt/data/grants-poland.json",
+      "scope": "Wybrane ogólnopolskie formy wsparcia dla domowej fotowoltaiki i magazynowania energii. Nie jest to pełny katalog programów lokalnych ani decyzja o kwalifikacji."
+    }
+  ],
+  "integrationResearch": "/cenowatt/dane/#integracje",
+  "plannedIntegrations": [
+    {
+      "id": "fr_fuel",
+      "country": "FR",
+      "scope": "station",
+      "enabled": false,
+      "priority": 1,
+      "documentation": "https://www.prix-carburants.gouv.fr/index.php/rubrique/opendata/",
+      "endpoint": "https://donnees.roulez-eco.fr/opendata/instantane",
+      "access": "public",
+      "reuse": "Licence Ouverte 2.0; attribution required",
+      "next": "Validate XML, timestamps, exact grades and geographic scaling; brand names are not supplied"
+    },
+    {
+      "id": "es_fuel",
+      "country": "ES",
+      "scope": "station",
+      "enabled": false,
+      "priority": 1,
+      "documentation": "https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/help",
+      "endpoint": "https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/EstacionesTerrestres/",
+      "access": "public documentation",
+      "reuse": "CC BY 4.0 in official catalogue",
+      "next": "Validate payload, units by fuel type and update timestamps"
+    },
+    {
+      "id": "it_fuel",
+      "country": "IT",
+      "scope": "station",
+      "enabled": false,
+      "priority": 1,
+      "documentation": "https://www.mimit.gov.it/it/open-data/elenco-dataset/carburanti-prezzi-praticati-e-anagrafica-degli-impianti",
+      "endpoint": "https://www.mimit.gov.it/images/exportCSV/prezzo_alle_8.csv",
+      "access": "public daily files",
+      "reuse": "IODL 2.0 indicated; full terms review pending",
+      "next": "Read pipe delimiter, observation vs extraction date, self/served and EUR/kg methane"
+    },
+    {
+      "id": "de_mtsk",
+      "country": "DE",
+      "scope": "station",
+      "enabled": false,
+      "priority": 2,
+      "documentation": "https://www.bundeskartellamt.de/DE/Aufgaben/MarkttransparenzstelleFuerKraftstoffe/MTS-K_Infotext/mts-k_node.html",
+      "access": "approved provider or licensed intermediary",
+      "reuse": "requires agreement",
+      "next": "Obtain approved access; validate E5/E10/diesel distinction"
+    },
+    {
+      "id": "gb_fuel_finder",
+      "country": "GB",
+      "scope": "station",
+      "enabled": false,
+      "priority": 2,
+      "documentation": "https://www.gov.uk/guidance/access-the-latest-fuel-prices-and-forecourt-data-via-api-or-email",
+      "access": "registration and OAuth2",
+      "reuse": "API-specific terms review pending",
+      "next": "Credentials and schema; pence/litre conversion with original units retained"
+    },
+    {
+      "id": "at_econtrol",
+      "country": "AT",
+      "scope": "station_subset",
+      "enabled": false,
+      "priority": 2,
+      "documentation": "https://api.e-control.at/sprit/1.0/api-docs?group=public-api",
+      "access": "public documentation",
+      "reuse": "bulk collection and commercial use not confirmed",
+      "next": "Cheapest-station subset only; never infer national mean or evade result limits by grid scanning"
+    },
+    {
+      "id": "pt_dgeg",
+      "country": "PT",
+      "scope": "station",
+      "enabled": false,
+      "priority": 3,
+      "documentation": "https://precoscombustiveis.dgeg.gov.pt/",
+      "access": "public website",
+      "reuse": "commercial use restricted",
+      "next": "Separate rights or another source before any commercial integration"
+    },
+    {
+      "id": "pl_station_prices",
+      "country": "PL",
+      "scope": "station",
+      "enabled": false,
+      "priority": 1,
+      "documentation": "https://api.ure.gov.pl/api/InfrastructureFuelStation",
+      "access": "infrastructure registry only",
+      "reuse": "price source not identified",
+      "next": "Identify a licensed price provider; infrastructure records do not prove station prices"
+    },
+    {
+      "id": "lt_lea",
+      "country": "LT",
+      "scope": "station",
+      "enabled": false,
+      "priority": 2,
+      "documentation": "https://www.ena.lt/degalu-kainos-degalinese/",
+      "access": "public portal",
+      "reuse": "LEA and operator attribution; full reuse terms pending",
+      "next": "Validate machine access and commercial reuse"
+    },
+    {
+      "id": "cy_fuel",
+      "country": "CY",
+      "scope": "station",
+      "enabled": false,
+      "priority": 3,
+      "documentation": "https://www.data.gov.cy/index.php/en/dataset/432",
+      "access": "application required",
+      "reuse": "CC BY-SA 4.0 plus free basic consumer access requirement",
+      "next": "Confirm terms and XML units"
+    },
+    {
+      "id": "si_goriva",
+      "country": "SI",
+      "scope": "station",
+      "enabled": false,
+      "priority": 3,
+      "documentation": "https://www.gov.si/teme/cene-naftnih-derivatov",
+      "access": "public portal",
+      "reuse": "machine API and reuse unconfirmed",
+      "next": "Identify documented source and reuse terms"
+    },
+    {
+      "id": "gr_fuelprices",
+      "country": "GR",
+      "scope": "station",
+      "enabled": false,
+      "priority": 3,
+      "documentation": "https://www.fuelprices.gr/",
+      "access": "public portal",
+      "reuse": "machine API and commercial reuse unconfirmed",
+      "next": "Validate feed and data freshness"
+    },
+    {
+      "id": "entsoe_a44",
+      "country": null,
+      "scope": "bidding_zone",
+      "enabled": false,
+      "priority": 2,
+      "documentation": "https://transparency.entsoe.eu/",
+      "access": "account and API token",
+      "reuse": "exact price-series terms review pending",
+      "next": "Review current A44 zone rights, interval resolution and UTC/local-day conversion"
+    },
+    {
+      "id": "pstryk",
+      "country": "PL",
+      "scope": "supplier_tariff",
+      "enabled": false,
+      "priority": 1,
+      "documentation": "https://pstryk.pl/regulamin-api",
+      "access": "commercial arrangement required for this product",
+      "reuse": "free API is private noncommercial only",
+      "next": "Agree permitted public use; do not repurpose private account data"
+    }
+  ]
+}

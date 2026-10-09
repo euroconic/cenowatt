@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0",
+  "country": "PL",
+  "language": "pl",
+  "checkedAt": "2026-10-08",
+  "live": false,
+  "scope": "Wybrane ogólnopolskie formy wsparcia dla domowej fotowoltaiki i magazynowania energii. Nie jest to pełny katalog programów lokalnych ani decyzja o kwalifikacji.",
+  "programs": [
+    {
+      "id": "pme2",
+      "name": "Przydomowe Magazyny Energii · część 2",
+      "type": "grant",
+      "status": "announced",
+      "statusLabel": "Zapowiedziany nabór",
+      "applicationStart": "2026-10-20T09:00:00+02:00",
+      "applicationEnd": "2027-10-01",
+      "deadlineCondition": "lub do wyczerpania środków",
+      "amountLabel": "do 16 000 zł",
+      "amountContext": "Podstawowa dotacja na magazyn energii w net-billing. W net-metering limit wynosi 8 000 zł.",
+      "summary": "Dla osób fizycznych z mikroinstalacją OZE podłączoną do sieci, produkujących energię na własne potrzeby. Wsparcie obejmuje magazynowanie i powiązane urządzenia, a nie zakup samych paneli PV.",
+      "rules": [
+        "Dotacja podstawowa: do 30% kosztów kwalifikowanych, najwyżej 800 zł/kWh oraz 16 000 zł w net-billing lub 8 000 zł w net-metering.",
+        "Pojemność magazynu: minimum 10 kWh i co najmniej dwukrotność mocy PV, porównując kWh z kWp. Koszt zakupu i montażu samego magazynu nie może przekroczyć 3 000 zł/kWh.",
+        "Wymagane EMS i możliwość zasilania awaryjnego. Wydatki, montaż oraz zgłoszenie do operatora od 1 listopada 2025 r.; pełne warunki określa program.",
+        "Magazyn ciepła: do 30% kosztów, maksymalnie 1 000 zł. Dodatkowa premia UE do 2 000 zł ma osobne warunki. Łączny pułap 19 000 zł na PPE nie przysługuje automatycznie każdemu.",
+        "Wnioski elektroniczne przez GWD od uruchomienia naboru. Przygotuj faktury, dowody zapłaty, protokół i potwierdzenie OSD. Pełna lista dokumentów jest u operatora programu."
+      ],
+      "baseGrant": {
+        "costRate": 0.3,
+        "capPerKwhPln": 800,
+        "netBillingCapPln": 16000,
+        "netMeteringCapPln": 8000,
+        "minimumCapacityKwh": 10,
+        "capacityToPvRatio": 2
+      },
+      "sourceUrl": "https://przydomowemagazyny.gov.pl/o-programie/",
+      "additionalSources": [
+        "https://www.gov.pl/web/funduszmodernizacyjny/NFOSiGW-przeznacza-miliard-zlotych-na-dotacje-do-magazynow-energii-prosumentow"
+      ],
+      "sourceAction": "Sprawdź zasady i dokumenty PME 2"
+    },
+    {
+      "id": "tax-relief",
+      "name": "Ulga termomodernizacyjna",
+      "type": "tax_deduction",
+      "status": "tax_relief",
+      "statusLabel": "Odliczenie w PIT",
+      "applicationStart": null,
+      "applicationEnd": null,
+      "amountLabel": "do 53 000 zł",
+      "amountContext": "Limit odliczanych wydatków na podatnika. To nie kwota dotacji ani zwrotu podatku.",
+      "summary": "Dla właścicieli i współwłaścicieli istniejących domów jednorodzinnych. Katalog obejmuje m.in. PV, magazyny energii i ciepła oraz system zarządzania energią.",
+      "rules": [
+        "Odliczenie od dochodu lub przychodu, z zachowaniem warunków podatkowych. Faktyczny efekt zależy od rozliczenia podatnika.",
+        "Nie odliczaj części wydatku pokrytej dotacją. Późniejsza refundacja może wymagać doliczenia uprzednio odliczonej kwoty.",
+        "Przedsięwzięcie trzeba zakończyć w ciągu 3 lat od końca roku pierwszego wydatku. Niewykorzystane odliczenie można rozliczać do 6 lat, w ramach warunków ulgi."
+      ],
+      "deductionCapPln": 53000,
+      "sourceUrl": "https://www.podatki.gov.pl/ulgi-i-odliczenia/ulga-termomodernizacyjna-pit-kto-i-ile-moze-odliczyc",
+      "sourceAction": "Sprawdź warunki ulgi w PIT"
+    },
+    {
+      "id": "pme1",
+      "name": "Przydomowe Magazyny Energii · część 1 (KPO)",
+      "type": "grant",
+      "status": "closed",
+      "statusLabel": "Nabór zakończony",
+      "applicationStart": "2026-06-08",
+      "applicationEnd": "2026-06-19",
+      "amountLabel": "Archiwum naboru",
+      "amountContext": "Drugi nabór zakończył się 19 czerwca 2026 r. Ocena złożonych wniosków nie oznacza otwartego naboru.",
+      "summary": "Program przejściowy obejmujący PV i magazynowanie. Zachowujemy link dla osób, które już złożyły wniosek.",
+      "rules": [],
+      "sourceUrl": "https://przydomowemagazyny.gov.pl/pme-czesc-1-z-kpo/",
+      "sourceAction": "Dokumenty zakończonego naboru"
+    },
+    {
+      "id": "moj-prad-6",
+      "name": "Mój Prąd 6.0",
+      "type": "grant",
+      "status": "closed",
+      "statusLabel": "Nabór zakończony",
+      "applicationStart": null,
+      "applicationEnd": "2025-09-12",
+      "amountLabel": "Archiwum naboru",
+      "amountContext": "Zakończenie przyjmowania wniosków: 12 września 2025 r.",
+      "summary": "Trwa obsługa wcześniejszych wniosków. Oficjalny serwis ostrzega, że Mój Prąd 7.0 nie zostanie uruchomiony w dotychczasowej formule. Nowego wsparcia szukaj pod nazwą PME.",
+      "rules": [],
+      "sourceUrl": "https://mojprad.gov.pl/",
+      "additionalSources": [
+        "https://mojprad.gov.pl/aktualnosci/rekordowe-zainteresowanie-prosumentow-i-historyczny-zakres-wsparcia-w-programie-moj-prad-6-0/"
+      ],
+      "sourceAction": "Informacje dla wcześniejszych wnioskodawców"
+    }
+  ]
+}

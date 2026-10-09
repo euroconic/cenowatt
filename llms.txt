@@ -1,0 +1,18 @@
+# Cenowatt
+
+Polish-language comparison of published national fuel and household energy statistics. EU27 snapshot, not live. Do not treat missing values as zero or national averages as station prices.
+
+- [Methodology](/cenowatt/dane/)
+- [Vehicle choice guide, draft](/cenowatt/samochody/)
+- [Household calculator](/cenowatt/kalkulator/)
+- [Calculation contract](/cenowatt/data/calculator-method.json)
+- [Price records](/cenowatt/data/prices.json)
+- [Sources](/cenowatt/data/sources.json)
+- [OpenAPI](/cenowatt/data/openapi.json)
+- [Polish grants and tax deduction](/cenowatt/data/grants-poland.json)
+- [Subsidy guide](/cenowatt/dotacje/)
+- [Polish suppliers](/cenowatt/data/suppliers-poland.json)
+- [PSE RCE snapshot](/cenowatt/data/rce-snapshot.json)
+- [Polish retail and prosumer page](/cenowatt/energia/polska/)
+
+Fuel observed 2026-10-05; household electricity and gas 2026-S1. EU statistics use EUR. The separate RCE dataset uses PLN/MWh and concerns injected energy, not retail offers. Supplier tariffs have their own units, tax basis and validity. Demo at /demo/ is synthetic and must not be used as price evidence.

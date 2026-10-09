@@ -1,0 +1,415 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Cenowatt public statistical snapshots",
+    "version": "0.5.0",
+    "description": "Read-only static snapshots: EU27 national statistics, Polish retail tariff components and PSE RCE. Distinct units, time periods and price types; no automatic refresh."
+  },
+  "paths": {
+    "/data/prices.json": {
+      "get": {
+        "operationId": "getPriceSnapshot",
+        "summary": "Read all 135 price records, including nulls and source metadata",
+        "responses": {
+          "200": {
+            "description": "Snapshot with source precision, observation periods and quality statuses",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Snapshot"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/sources.json": {
+      "get": {
+        "operationId": "getSources",
+        "summary": "Read provider links, provenance, dimensions and reuse notices",
+        "responses": {
+          "200": {
+            "description": "Source registry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/suppliers-poland.json": {
+      "get": {
+        "operationId": "getPolishSuppliers",
+        "summary": "Official Polish supplier tariff components, validity, fees and evidence",
+        "responses": {
+          "200": {
+            "description": "Verified dated snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Suppliers"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/rce-snapshot.json": {
+      "get": {
+        "operationId": "getRceSnapshot",
+        "summary": "PSE RCE intervals, not retail price or monthly RCEm",
+        "responses": {
+          "200": {
+            "description": "Verified dated snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Rce"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/grants-poland.json": {
+      "get": {
+        "operationId": "getPolishGrants",
+        "summary": "Dated Polish subsidy and tax deduction guide; status as of checkedAt, not an eligibility decision",
+        "responses": {
+          "200": {
+            "description": "Programme limits, dates, statuses and official sources",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Grants"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/calculator-method.json": {
+      "get": {
+        "operationId": "getCalculatorMethod",
+        "summary": "Read annual household budget formulas, scope and double-counting constraints",
+        "responses": {
+          "200": {
+            "description": "Transparent calculation contract",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Snapshot": {
+        "type": "object",
+        "required": [
+          "schemaVersion",
+          "live",
+          "generatedAt",
+          "countries",
+          "records"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "type": "string"
+          },
+          "live": {
+            "const": false
+          },
+          "generatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "countries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "code",
+                "name",
+                "slug"
+              ]
+            }
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PriceRecord"
+            }
+          }
+        }
+      },
+      "PriceRecord": {
+        "type": "object",
+        "required": [
+          "country",
+          "commodity",
+          "value",
+          "currency",
+          "unit",
+          "taxBasis",
+          "granularity",
+          "period",
+          "source",
+          "sourceUrl",
+          "retrievedAt",
+          "status"
+        ],
+        "properties": {
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "commodity": {
+            "enum": [
+              "petrol95",
+              "diesel",
+              "lpg",
+              "electricity",
+              "gas"
+            ]
+          },
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Null means unavailable or confidential, never zero. No FX conversion applied by Cenowatt."
+          },
+          "currency": {
+            "const": "EUR"
+          },
+          "unit": {
+            "enum": [
+              "litre",
+              "kWh"
+            ]
+          },
+          "taxBasis": {
+            "const": "including_taxes"
+          },
+          "granularity": {
+            "enum": [
+              "national_average",
+              "household_semester_average"
+            ]
+          },
+          "period": {
+            "type": "string",
+            "description": "YYYY-MM-DD for fuel, YYYY-S1 or YYYY-S2 for household statistics"
+          },
+          "source": {
+            "type": "string"
+          },
+          "sourceUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "retrievedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "type": "string"
+          },
+          "sourceFlag": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "consumerBand": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Rce": {
+        "type": "object",
+        "required": [
+          "date",
+          "live",
+          "unit",
+          "records",
+          "retrievedAt",
+          "sourceUrl"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "live": {
+            "const": false
+          },
+          "unit": {
+            "const": "PLN/MWh"
+          },
+          "isRetailOffer": {
+            "const": false
+          },
+          "intervalMinutes": {
+            "const": 15
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "start",
+                "end",
+                "value"
+              ],
+              "properties": {
+                "start": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "end": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "value": {
+                  "type": "number",
+                  "description": "Native PSE RCE, excludes VAT and excise. Can be negative."
+                },
+                "valuePlnKwh": {
+                  "type": "number",
+                  "description": "value divided by 1000; unit conversion only."
+                }
+              }
+            }
+          }
+        }
+      },
+      "Suppliers": {
+        "type": "object",
+        "required": [
+          "checkedAt",
+          "suppliers"
+        ],
+        "properties": {
+          "checkedAt": {
+            "type": "string",
+            "format": "date"
+          },
+          "suppliers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "name",
+                "pricingUrl",
+                "verifiedPrices"
+              ],
+              "properties": {
+                "verifiedPrices": {
+                  "type": "array",
+                  "description": "Retail active energy component. Excludes distribution. A null fee is unknown, not zero. Compare tax basis, tariff availability and validity before comparing values.",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "value",
+                      "unit",
+                      "currency",
+                      "vatBasis",
+                      "priceComponent",
+                      "effectiveFrom",
+                      "sourceUrl"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Grants": {
+        "type": "object",
+        "required": [
+          "checkedAt",
+          "live",
+          "programs"
+        ],
+        "properties": {
+          "checkedAt": {
+            "type": "string",
+            "format": "date"
+          },
+          "live": {
+            "const": false
+          },
+          "programs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "name",
+                "type",
+                "status",
+                "sourceUrl"
+              ],
+              "properties": {
+                "type": {
+                  "enum": [
+                    "grant",
+                    "tax_deduction"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "announced",
+                    "closed",
+                    "tax_relief"
+                  ]
+                },
+                "amountContext": {
+                  "type": "string",
+                  "description": "Read alongside amountLabel; a cap is not guaranteed payout. Tax deduction is not a grant."
+                },
+                "applicationStart": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "applicationEnd": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "/cenowatt"
+    }
+  ]
+}

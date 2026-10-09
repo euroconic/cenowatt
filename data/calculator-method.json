@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0",
+  "language": "pl",
+  "defaultsAreExamples": true,
+  "period": "annual",
+  "currency": "PLN",
+  "scope": "Grid electricity budget; no PV, battery, public EV charging or prosumer settlement. Monthly value is annual/12, not a seasonal forecast.",
+  "formulas": {
+    "evHomeKwh": "annualKm / 100 * batteryKwhPer100Km / (chargingEfficiencyPercent / 100) * homeChargingPercent / 100",
+    "heatPumpKwh": "annualThermalKwh / SCOP + additionalElectricKwh",
+    "annualCost": "sum(annualKwh) * (grossActiveEnergyRate + grossOtherVariableRate) + 12 * grossFixedMonthlyFees"
+  },
+  "doubleCounting": "Base consumption excludes all separately enabled appliances. Measured wallbox energy already includes charging losses. Additional heat-pump load must not already be included in SCOP.",
+  "calculationCode": "/cenowatt/calculator-engine.js",
+  "userDataStored": false,
+  "userDataTransmitted": false
+}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex,follow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174b3c">
+  <meta name="description" content="Interaktywny prototyp porównywarki cen energii, gazu i paliw w Polsce. Dane demonstracyjne.">
+  <title>Cenowatt · Energia pod kontrolą</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23174b3c'/%3E%3Cpath d='M35 10 16 36h15l-2 18 19-28H33z' fill='%23d8f49b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-8z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M3 21h12M5 21V4h8v17M5 10h8m0 3h2a2 2 0 0 1 2 2v3a2 2 0 0 0 4 0V9l-4-4M18 6v4h3"/></symbol>
+    <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 2c2 6-5 7-3 12 2 0 4-3 5-5 8 6 5 13-2 13S1 16 7 9c-1 4 2 4 2 4s-2-6 3-11Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+  </defs></svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#main" aria-label="Cenowatt, strona główna"><span class="brand-mark"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span>cenowatt<span class="brand-dot">.</span></a>
+      <nav aria-label="Nawigacja główna"><a href="#electricity" class="nav-active">Prąd</a><a href="#fuel">Paliwa</a><a href="#gas">Gaz</a><a href="#solar">Fotowoltaika</a></nav>
+      <a class="button button-dark header-cta" href="#solar">Wyceń instalację <svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></a>
+    </div>
+  </header>
+  <div class="demo-bar"><div class="container"><span class="demo-label">PROTOTYP</span><span>Ceny i stacje są przykładowe. Formularz nie wysyła danych.</span><a href="#about">O wersji demo <span aria-hidden="true">↗</span></a></div></div>
+
+  <main id="main" class="container">
+    <section class="page-intro" aria-labelledby="page-title">
+      <div><div class="eyebrow">MNIEJ SZUKANIA. WIĘCEJ KONTROLI.</div><h1 id="page-title">Ceny energii i paliw<span>.</span></h1><p>Sprawdź prąd, porównaj paliwa i zaplanuj energię dla domu.</p></div>
+      <div class="location-control"><label for="city">Twoje miasto · ceny paliw</label><div class="select-wrap"><svg aria-hidden="true" class="icon"><use href="#i-pin"/></svg><select id="city"><option value="warszawa">Warszawa</option><option value="krakow">Kraków</option><option value="gdansk">Gdańsk</option></select></div></div>
+    </section>
+
+    <section class="summary-grid" aria-label="Podsumowanie przykładowych cen">
+      <a class="summary-card" href="#electricity"><div class="summary-label"><span class="icon-tile green"><svg aria-hidden="true" class="icon"><use href="#i-bolt"/></svg></span>Prąd · Pstryk<svg aria-hidden="true" class="icon summary-arrow"><use href="#i-up"/></svg></div><div class="summary-value"><span id="summary-electric">0,38</span><span>zł/kWh</span></div><div class="summary-meta">Netto · sama energia</div><div class="summary-foot"><span class="tiny-dot"></span>Demo · 8 paź, 15:00–16:00</div></a>
+      <a class="summary-card" href="#fuel"><div class="summary-label"><span class="icon-tile blue"><svg aria-hidden="true" class="icon"><use href="#i-fuel"/></svg></span><span id="summary-fuel-label">Benzyna Pb95</span><svg aria-hidden="true" class="icon summary-arrow"><use href="#i-up"/></svg></div><div class="summary-value"><span id="summary-fuel">6,22</span><span>zł/l</span></div><div class="summary-meta" id="summary-fuel-meta">Brutto · średnia z 4 stacji</div><div class="summary-foot" id="summary-fuel-city">Warszawa · dane demo</div></a>
+      <a class="summary-card" href="#gas"><div class="summary-label"><span class="icon-tile peach"><svg aria-hidden="true" class="icon"><use href="#i-fire"/></svg></span>Gaz dla domu<svg aria-hidden="true" class="icon summary-arrow"><use href="#i-up"/></svg></div><div class="summary-value">0,25<span>zł/kWh</span></div><div class="summary-meta">Brutto · samo paliwo gazowe</div><div class="summary-foot">Taryfa przykładowa · demo</div></a>
+      <a class="summary-card solar-summary" href="#solar"><div class="summary-label"><span class="icon-tile olive"><svg aria-hidden="true" class="icon"><use href="#i-sun"/></svg></span>Energia z własnego dachu<svg aria-hidden="true" class="icon summary-arrow"><use href="#i-up"/></svg></div><div class="summary-solar-title">Twój dom.<br>Twoja elektrownia.</div><div class="summary-foot">Panele + magazyn energii <span aria-hidden="true">→</span></div></a>
+    </section>
+
+    <div class="energy-layout">
+      <section class="panel energy-panel" id="electricity" aria-labelledby="energy-title">
+        <div class="section-top"><div><div class="eyebrow">ELEKTRYCZNOŚĆ</div><h2 id="energy-title">Kiedy prąd jest tańszy?</h2></div><span class="outline-badge">Pstryk <svg aria-hidden="true" class="icon small"><use href="#i-bolt"/></svg></span></div>
+        <div class="chart-toolbar"><p id="chart-date">Czwartek, 8 października <span>· dzień demo</span></p><div class="segmented" role="group" aria-label="Dzień wykresu"><button type="button" class="active" aria-pressed="true" data-day="today">Dzisiaj</button><button type="button" aria-pressed="false" data-day="tomorrow">Jutro</button></div></div>
+        <div id="chart-content">
+          <div class="chart-metrics"><div><span class="muted-label" id="selected-hour">Wybrana godzina · 15:00–16:00</span><div class="energy-price"><span id="selected-price">0,38</span><small>zł/kWh <span>netto</span></small></div></div><div class="day-average"><span class="muted-label">Średnia dnia</span><strong id="day-average">0,34 <small>zł/kWh</small></strong></div></div>
+          <div class="chart-shell"><div class="chart-y" aria-hidden="true"><span>0,80</span><span>0,40</span><span>0,00</span></div><div class="chart-plot"><div class="chart-grid" aria-hidden="true"><i></i><i></i><i></i></div><div class="bars" id="price-bars" role="group" aria-label="Ceny godzinowe, wybierz słupek"></div></div></div>
+          <div class="chart-x" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:00</span></div>
+          <label class="sr-only" for="hour-slider">Wybierz godzinę na wykresie</label><input class="hour-slider" id="hour-slider" type="range" min="0" max="23" value="15" aria-valuetext="15:00–16:00">
+          <div class="chart-legend"><span><i class="legend-dot cheap"></i>Najtańszy przedział</span><span><i class="legend-dot regular"></i>Pozostałe godziny</span><span>PLN/kWh · netto</span></div>
+          <div class="insight"><svg aria-hidden="true" class="icon"><use href="#i-sun"/></svg><div><strong id="cheapest-time">Najtaniej o 12:00</strong><span id="cheapest-description">Dobry moment na energochłonne zadania.</span></div><span class="insight-price" id="cheapest-price">−0,02 zł/kWh</span></div>
+          <details class="chart-table"><summary>Zobacz ceny w tabeli</summary><div class="hour-table" id="hour-table"></div></details>
+        </div>
+        <div class="empty-state" id="chart-empty" hidden><svg aria-hidden="true" class="icon"><use href="#i-clock"/></svg><h3>Czekamy na ceny na jutro</h3><p>W tym scenariuszu nie zostały jeszcze opublikowane. Sprawdź dostępne ceny dzisiejsze.</p><button class="button button-outline" type="button" id="back-today">Pokaż dzisiaj</button></div>
+        <p class="source-note"><svg aria-hidden="true" class="icon small"><use href="#i-info"/></svg><span>Dane demonstracyjne. Cena energii bez dystrybucji i opłat stałych. <a href="https://pstryk.pl/ceny" target="_blank" rel="noopener noreferrer">Rzeczywiste ceny Pstryk ↗</a></span></p>
+      </section>
+
+      <aside class="energy-aside">
+        <section class="solar-promo"><div class="promo-top"><span class="eyebrow">ENERGIA NA TWOICH ZASADACH</span><svg aria-hidden="true" class="icon"><use href="#i-sun"/></svg></div><h2>Słońce pracuje.<br>Ty korzystasz.</h2><p>Połącz fotowoltaikę z magazynem energii dopasowanym do Twojego domu.</p>
+          <svg class="house-diagram" viewBox="0 0 340 190" role="img" aria-label="Schemat przepływu energii z paneli na dachu do domu i magazynu energii"><defs><pattern id="solar-cells" width="16" height="12" patternUnits="userSpaceOnUse"><path d="M16 0H0v12" fill="none" stroke="#668c75" stroke-width=".8"/></pattern></defs><ellipse cx="163" cy="168" rx="135" ry="15" fill="#103c30"/><circle cx="277" cy="39" r="19" fill="#d8f49b"/><g stroke="#d8f49b" stroke-width="2"><path d="M277 8V1m0 77v-8m31-31h8m-78 0h8m9-22-5-5m49 49 5 5m-5-49 5-5"/></g><path d="m44 99 108-67 87 59-107 68Z" fill="#427663"/><path d="m132 159 107-68v56l-107 36Z" fill="#a9c8ac"/><path d="m44 99 88 60v24l-88-54Z" fill="#6d9b82"/><path d="m80 96 72-44 60 40-75 45Z" fill="#153d34" stroke="#b2c9ab"/><path d="m80 96 72-44 60 40-75 45Z" fill="url(#solar-cells)"/><path d="m164 130 22-13v34l-22 9Z" fill="#365d4c"/><path d="m202 108 20-12v17l-20 12Z" fill="#e6f3c4"/><path d="m93 132-21-15v16l21 13Z" fill="#d8f49b"/><path d="M235 127h34v29" fill="none" stroke="#d8f49b" stroke-width="2" stroke-dasharray="4 4"/><rect x="255" y="135" width="40" height="46" rx="6" fill="#ecf1db"/><rect x="267" y="146" width="16" height="22" rx="3" fill="#244e3d"/><path d="m276 150-5 8h6l-3 7" fill="none" stroke="#d8f49b" stroke-width="2"/></svg>
+          <a href="#solar" class="button button-lime">Sprawdź możliwości <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a><span class="promo-note">Panele · magazyn · kompletny zestaw</span>
+        </section>
+        <section class="referral-card"><div class="referral-heading"><span class="mini-bolt"><svg aria-hidden="true" class="icon"><use href="#i-bolt"/></svg></span><h3>Myślisz o Pstryk?</h3></div><p>Przejdź na taryfę dynamiczną z kodem polecającym.</p><div class="code-placeholder"><span>Kod pojawi się tutaj</span><span class="outline-badge">Wkrótce</span></div><button type="button" class="text-button" id="pstryk-info">Jak skorzystać z polecenia <span aria-hidden="true">→</span></button><p class="fine-print">Właściciel strony może otrzymać korzyść z polecenia.</p></section>
+      </aside>
+    </div>
+
+    <div class="lower-layout">
+      <section class="panel fuel-panel" id="fuel" aria-labelledby="fuel-title"><div class="section-top"><div><div class="eyebrow">TANKUJ ŚWIADOMIE</div><h2 id="fuel-title">Ceny paliw w okolicy</h2></div><span class="location-chip"><svg aria-hidden="true" class="icon small"><use href="#i-pin"/></svg><span id="fuel-city">Warszawa</span></span></div>
+        <div class="fuel-toolbar"><div class="segmented fuel-tabs" role="group" aria-label="Rodzaj paliwa"><button data-fuel="Pb95" class="active" aria-pressed="true">Pb95</button><button data-fuel="Pb98" aria-pressed="false">Pb98</button><button data-fuel="ON" aria-pressed="false">Diesel</button><button data-fuel="LPG" aria-pressed="false">LPG</button></div><label class="sort-label" for="sort">Sortuj <select id="sort"><option value="price">Od najtańszej</option><option value="name">Nazwa stacji</option></select></label></div>
+        <div class="fuel-average"><div><span>Średnia w wybranej okolicy</span><strong id="fuel-average">6,22 <small>zł/l</small></strong></div><span id="fuel-sample">4 aktualne stacje · brutto</span></div>
+        <div class="station-table"><div class="station-head" aria-hidden="true"><span>STACJA / LOKALIZACJA</span><span>AKTUALNOŚĆ</span><span>CENA / LITR</span></div><div id="station-list" aria-live="polite"></div></div>
+        <label class="checkbox-label"><input type="checkbox" id="show-stale">Pokaż również starsze ceny</label><p class="source-note">Fikcyjne stacje i ceny, stan demo: 8.10.2026, 15:00. Średnia obejmuje tylko wybrane paliwo i obserwacje do 24 godzin.</p>
+      </section>
+      <section class="panel gas-panel" id="gas" aria-labelledby="gas-title"><span class="icon-tile peach"><svg aria-hidden="true" class="icon"><use href="#i-fire"/></svg></span><div class="eyebrow">GAZ DLA DOMU</div><h2 id="gas-title">Jasno o kosztach.</h2><p class="gas-intro">Cena gazu to jeden ze składników Twojego rachunku.</p><div class="gas-price">0,25 <span>zł/kWh</span></div><span class="muted-label">Brutto · przykładowe paliwo gazowe</span><dl class="gas-details"><div><dt>Grupa taryfowa</dt><dd>W-2.1 · demo</dd></div><div><dt>Abonament</dt><dd>Osobna opłata</dd></div><div><dt>Dystrybucja</dt><dd>Osobna opłata</dd></div><div><dt>Okres przykładu</dt><dd>01.07–31.12.2026</dd></div></dl><a class="text-button" href="https://myorlen.pl/dla-domu/taryfa-gazu" target="_blank" rel="noopener noreferrer">Sprawdź taryfy myORLEN <svg aria-hidden="true" class="icon small"><use href="#i-up"/></svg></a><p class="fine-print">Wartość demonstracyjna. Nie jest ofertą sprzedawcy. Gaz domowy i LPG to różne produkty.</p></section>
+    </div>
+
+    <section class="solar-section" id="solar" aria-labelledby="solar-title"><div class="solar-copy"><span class="eyebrow">NASTĘPNY KROK DLA TWOJEGO DOMU</span><h2 id="solar-title">Więcej własnej energii.<br>Mniej niewiadomych.</h2><p>Opowiedz, czego potrzebujesz. To pierwszy krok do dobrania paneli, magazynu lub całego zestawu.</p><ul class="benefit-list"><li><svg aria-hidden="true" class="icon"><use href="#i-check"/></svg>Rozwiązanie dopasowane do budynku</li><li><svg aria-hidden="true" class="icon"><use href="#i-check"/></svg>Możliwość rozbudowy istniejącej instalacji</li><li><svg aria-hidden="true" class="icon"><use href="#i-check"/></svg>Bez zamawiania sprzętu na tym etapie</li></ul><div class="form-demo-note"><svg aria-hidden="true" class="icon"><use href="#i-info"/></svg><p>Testujesz prototyp. Użyj danych przykładowych. Nic nie zostanie zapisane ani wysłane.</p></div></div>
+      <form id="lead-form" class="lead-form"><fieldset><legend>Co Cię interesuje?</legend><div class="interest-options"><label><input type="radio" name="interest" value="panels" checked><span>Panele PV</span></label><label><input type="radio" name="interest" value="battery"><span>Magazyn energii</span></label><label><input type="radio" name="interest" value="both"><span>Cały zestaw</span></label></div></fieldset><div class="form-row"><label for="name">Imię<input id="name" name="name" required maxlength="80" placeholder="np. Anna" autocomplete="off"></label><label for="form-city">Miasto<input id="form-city" name="city" required maxlength="100" placeholder="np. Warszawa" autocomplete="off"></label></div><label for="email">E-mail do kontaktu<input id="email" name="email" type="email" required maxlength="160" placeholder="anna@example.com" autocomplete="off"></label><label for="existing">Czy masz już fotowoltaikę?<select id="existing" name="existing"><option value="no">Nie, planuję pierwszą instalację</option><option value="yes">Tak, chcę ją rozbudować</option><option value="unsure">Potrzebuję pomocy w ocenie</option></select></label><button type="submit" class="button button-dark" id="submit-lead">Przetestuj zgłoszenie <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></button><p class="fine-print">Wersja demo. Docelowy odbiorca i warunki kontaktu zostaną podane przed uruchomieniem formularza.</p><div id="form-status" role="status" tabindex="-1" hidden></div></form>
+    </section>
+
+    <section class="about-section" id="about"><div><h2>Ceny z kontekstem, nie same liczby.</h2><p>Liczy się też miejsce, moment pomiaru i to, co cena obejmuje.</p></div><details><summary>Jak liczymy średnią?</summary><p>Paliwa: średnia arytmetyczna ostatnich cen wybranego paliwa z co najmniej 3 stacji w wybranym mieście, nie starszych niż 24 godziny. Prąd: średnia ważona długością przedziału. Nie jest średnim kosztem Twojego zużycia.</p></details><details><summary>Skąd pochodzą dane w prototypie?</summary><p>Wszystkie ceny, nazwy i adresy stacji są fikcyjne. Pstryk i myORLEN są odnośnikami do rzeczywistych źródeł, ale prototyp nie pobiera z nich cen. Nie przedstawiamy średniej krajowej jako ceny lokalnej stacji.</p></details><details><summary>Co oznacza cena netto prądu?</summary><p>Pokazujemy wyłącznie przykładową cenę energii przed opodatkowaniem. Rachunek może zawierać podatki, dystrybucję i opłaty stałe. Ujemna cena energii nie oznacza automatycznie ujemnego rachunku.</p></details></section>
+  </main>
+  <footer class="container footer"><a class="brand small-brand" href="#main"><span class="brand-mark"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span>cenowatt.</a><span>Prototyp koncepcji · Polska · 2026</span><label for="demo-state">Scenariusz paliw<select id="demo-state"><option value="normal">Dane dostępne</option><option value="empty">Brak danych</option><option value="error">Błąd źródła</option></select></label></footer>
+
+  <dialog id="pstryk-dialog" aria-labelledby="pstryk-dialog-title"><div class="dialog-top"><span class="icon-tile green"><svg aria-hidden="true" class="icon"><use href="#i-bolt"/></svg></span><button type="button" class="close-button" aria-label="Zamknij" id="close-dialog">×</button></div><h2 id="pstryk-dialog-title">Jak działa kod Pstryk?</h2><ol><li>Skopiuj kod polecający ze strony, gdy będzie dostępny.</li><li>Przejdź do Pstryk i sprawdź aktualne warunki.</li><li>Według opublikowanej instrukcji kod wpisujesz przy zamawianiu miernika.</li></ol><p class="dialog-note">W prototypie nie ma jeszcze kodu właściciela. Nie dodajemy go automatycznie do rejestracji.</p><a class="button button-dark" href="https://pstryk.pl/blog/program-polecen-pstryk" target="_blank" rel="noopener noreferrer">Sprawdź zasady Pstryk <svg aria-hidden="true" class="icon"><use href="#i-up"/></svg></a></dialog>
+</body>
+</html>
