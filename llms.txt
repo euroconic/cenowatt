@@ -1,18 +1,23 @@
 # Cenowatt
 
-Polish-language comparison of published national fuel and household energy statistics. EU27 snapshot, not live. Do not treat missing values as zero or national averages as station prices.
+Polish-language energy & fuel price comparison (EU27 snapshot, not live), Polish electricity suppliers and PSE RCE data, household electricity calculator, Polish battery-storage subsidy guide (PME 2 FM), and free PV + battery storage quote form. Do not treat missing values as zero or national averages as station prices.
 
-- [Methodology](/cenowatt/dane/)
-- [Vehicle choice guide, draft](/cenowatt/samochody/)
+- [PV + battery storage quote form](/cenowatt/wycena/)
+- [Subsidy guide (PME 2 FM & tax relief)](/cenowatt/dotacje/)
+- [Polish grants and tax deduction JSON](/cenowatt/data/grants-poland.json)
 - [Household calculator](/cenowatt/kalkulator/)
 - [Calculation contract](/cenowatt/data/calculator-method.json)
+- [Polish retail and prosumer page](/cenowatt/energia/polska/)
+- [Polish suppliers JSON](/cenowatt/data/suppliers-poland.json)
+- [PSE RCE snapshot](/cenowatt/data/rce-snapshot.json)
+- [Vehicle choice guide](/cenowatt/samochody/)
+- [News](/cenowatt/aktualnosci/)
+- [Methodology & sources](/cenowatt/dane/)
 - [Price records](/cenowatt/data/prices.json)
 - [Sources](/cenowatt/data/sources.json)
 - [OpenAPI](/cenowatt/data/openapi.json)
-- [Polish grants and tax deduction](/cenowatt/data/grants-poland.json)
-- [Subsidy guide](/cenowatt/dotacje/)
-- [Polish suppliers](/cenowatt/data/suppliers-poland.json)
-- [PSE RCE snapshot](/cenowatt/data/rce-snapshot.json)
-- [Polish retail and prosumer page](/cenowatt/energia/polska/)
+- [Privacy policy & cookies](/cenowatt/prywatnosc/)
 
-Fuel observed 2026-10-05; household electricity and gas 2026-S1. EU statistics use EUR. The separate RCE dataset uses PLN/MWh and concerns injected energy, not retail offers. Supplier tariffs have their own units, tax basis and validity. Demo at /demo/ is synthetic and must not be used as price evidence.
+PME 2 FM subsidy call (Dofinansowanie przydomowych magazynów energii Część 2, Fundusz Modernizacyjny) opened 2026-10-20 and runs until 2027-10-01 or budget exhaustion (budget 1 billion PLN, VAT eligible; status as of 2026-12-16: 11,262 applications for over 117M PLN = 11.71% of budget; assessment running since 2026-11-30). Max 16,000 PLN net-billing / 8,000 PLN net-metering, up to 1,000 PLN heat storage, +2,000 PLN EU bonus, max 19,000 PLN per PPE. Mój Prąd 6.0 closed 2025-09-12.
+
+Fuel observed 2026-10-05; household electricity and gas 2026-S1. EU statistics use EUR. The separate RCE dataset uses PLN/MWh and concerns injected energy, not retail offers. Supplier tariffs have their own units, tax basis and validity. Archived demo at /cenowatt/demo/ is synthetic, noindex, and not linked from navigation.
