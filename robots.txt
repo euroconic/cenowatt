@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
-# Preview: HTML pages carry noindex; no indexing domain configured.
+
+# Update domain when custom domain is configured: [[PLACEHOLDER: DOMAIN]]
+Sitemap: https://euroconic.github.io/cenowatt/sitemap.xml

@@ -1,29 +1,43 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "1.1",
   "country": "PL",
   "language": "pl",
-  "checkedAt": "2026-10-08",
+  "checkedAt": "2026-12-17",
   "live": false,
   "scope": "Wybrane ogólnopolskie formy wsparcia dla domowej fotowoltaiki i magazynowania energii. Nie jest to pełny katalog programów lokalnych ani decyzja o kwalifikacji.",
   "programs": [
     {
       "id": "pme2",
-      "name": "Przydomowe Magazyny Energii · część 2",
+      "name": "Dofinansowanie przydomowych magazynów energii Część 2) finansowanie ze środków Funduszu Modernizacyjnego (PME 2 FM)",
       "type": "grant",
-      "status": "announced",
-      "statusLabel": "Zapowiedziany nabór",
+      "status": "open",
+      "statusLabel": "Nabór otwarty",
       "applicationStart": "2026-10-20T09:00:00+02:00",
       "applicationEnd": "2027-10-01",
-      "deadlineCondition": "lub do wyczerpania środków",
+      "deadlineCondition": "lub do wyczerpania budżetu",
+      "applicationChannel": "Wyłącznie online przez Generator wniosków o dofinansowanie (GWD)",
+      "budgetPln": 1000000000,
+      "vatEligible": true,
+      "eligibleStartDate": "2025-11-01",
+      "assessmentStartDate": "2026-11-30",
+      "applicationsStatus": {
+        "asOf": "2026-12-16",
+        "submittedCount": 11262,
+        "submittedAmountPlnMin": 117000000,
+        "budgetUsedPercent": 11.71
+      },
       "amountLabel": "do 16 000 zł",
-      "amountContext": "Podstawowa dotacja na magazyn energii w net-billing. W net-metering limit wynosi 8 000 zł.",
-      "summary": "Dla osób fizycznych z mikroinstalacją OZE podłączoną do sieci, produkujących energię na własne potrzeby. Wsparcie obejmuje magazynowanie i powiązane urządzenia, a nie zakup samych paneli PV.",
+      "amountContext": "Podstawowa dotacja na magazyn energii w net-billingu (w net-meteringu do 8 000 zł). Łączny limit na PPE: do 19 000 zł.",
+      "summary": "Aktualny program dotacyjny dla prosumentów z mikroinstalacją OZE podłączoną do sieci. Forma wsparcia: dotacja, VAT jest kosztem kwalifikowanym. Kwalifikowalne rozpoczęcie prac od 1 listopada 2025 r.",
       "rules": [
-        "Dotacja podstawowa: do 30% kosztów kwalifikowanych, najwyżej 800 zł/kWh oraz 16 000 zł w net-billing lub 8 000 zł w net-metering.",
-        "Pojemność magazynu: minimum 10 kWh i co najmniej dwukrotność mocy PV, porównując kWh z kWp. Koszt zakupu i montażu samego magazynu nie może przekroczyć 3 000 zł/kWh.",
-        "Wymagane EMS i możliwość zasilania awaryjnego. Wydatki, montaż oraz zgłoszenie do operatora od 1 listopada 2025 r.; pełne warunki określa program.",
-        "Magazyn ciepła: do 30% kosztów, maksymalnie 1 000 zł. Dodatkowa premia UE do 2 000 zł ma osobne warunki. Łączny pułap 19 000 zł na PPE nie przysługuje automatycznie każdemu.",
-        "Wnioski elektroniczne przez GWD od uruchomienia naboru. Przygotuj faktury, dowody zapłaty, protokół i potwierdzenie OSD. Pełna lista dokumentów jest u operatora programu."
+        "Nabór trwa od 20.10.2026 (9:00) do 01.10.2027 lub wyczerpania budżetu 1 000 000 000 zł. Wnioski wyłącznie online przez GWD.",
+        "Stan na 16.12.2026: złożono 11 262 wniosków na ponad 117 mln zł (11,71% budżetu). Ocena wniosków trwa od 30.11.2026.",
+        "Magazyn energii: do 30% kosztów kwalifikowanych, max 800 zł/kWh, do 16 000 zł (net-billing) lub 8 000 zł (net-metering).",
+        "Pojemność nominalna magazynu energii: minimum 10 kWh. Maksymalna cena zakupu i montażu magazynu (bez urządzeń wspomagających jak falownik i EMS): 3 000 zł za 1 kWh pojemności nominalnej.",
+        "Wymagana możliwość pracy wyspowej (zasilania awaryjnego) oraz system zarządzania energią (EMS).",
+        "Magazyn ciepła: minimum 100 dm³, do 30% kosztów kwalifikowanych, max 1 000 zł.",
+        "Premia UE (jednorazowo): do 2 000 zł, nie więcej niż 50% kosztów kwalifikowanych zakupu i montażu za wymianę falownika na hybrydowy wyprodukowany w UE albo za magazyn energii wyprodukowany w UE.",
+        "Łączne dofinansowanie: maksymalnie 19 000 zł na punkt poboru energii (PPE)."
       ],
       "baseGrant": {
         "costRate": 0.3,
@@ -31,10 +45,28 @@
         "netBillingCapPln": 16000,
         "netMeteringCapPln": 8000,
         "minimumCapacityKwh": 10,
-        "capacityToPvRatio": 2
+        "maxUnitPricePerKwhPln": 3000,
+        "islandBackupRequired": true,
+        "emsRequired": true
       },
+      "heatStorageGrant": {
+        "costRate": 0.3,
+        "capPln": 1000,
+        "minimumVolumeDm3": 100
+      },
+      "euBonus": {
+        "capPln": 2000,
+        "maxCostRate": 0.5,
+        "onceOnly": true,
+        "eligibleItems": [
+          "hybrid_inverter_made_in_eu_replacement",
+          "energy_storage_made_in_eu"
+        ]
+      },
+      "totalCapPerPpePln": 19000,
       "sourceUrl": "https://przydomowemagazyny.gov.pl/o-programie/",
       "additionalSources": [
+        "https://przydomowemagazyny.gov.pl/",
         "https://www.gov.pl/web/funduszmodernizacyjny/NFOSiGW-przeznacza-miliard-zlotych-na-dotacje-do-magazynow-energii-prosumentow"
       ],
       "sourceAction": "Sprawdź zasady i dokumenty PME 2"
@@ -84,7 +116,7 @@
       "applicationEnd": "2025-09-12",
       "amountLabel": "Archiwum naboru",
       "amountContext": "Zakończenie przyjmowania wniosków: 12 września 2025 r.",
-      "summary": "Trwa obsługa wcześniejszych wniosków. Oficjalny serwis ostrzega, że Mój Prąd 7.0 nie zostanie uruchomiony w dotychczasowej formule. Nowego wsparcia szukaj pod nazwą PME.",
+      "summary": "Mój Prąd 6.0 zakończył się 12 września 2025 r., a Mój Prąd 7.0 nie został uruchomiony w dotychczasowej formule. Aktualnym programem wsparcia dla magazynów energii jest PME 2 FM.",
       "rules": [],
       "sourceUrl": "https://mojprad.gov.pl/",
       "additionalSources": [
