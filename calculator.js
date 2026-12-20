@@ -20,6 +20,28 @@
  }
  form.addEventListener('input',run);form.addEventListener('change',run);form.addEventListener('submit',e=>{e.preventDefault();run();});
  get('calc-example').addEventListener('click',()=>{get('ev-enabled').checked=true;get('heat-enabled').checked=true;run();});
- get('calc-reset').addEventListener('click',()=>{form.reset();run();});
+ get('calc-reset').addEventListener('click',()=>{form.reset();if(location.hash.startsWith('#v=')&&history.replaceState)history.replaceState(null,'',location.pathname+location.search);const box=get('share-status');if(box)box.hidden=true;run();});
+ const share=CenowattCalculator.share;
+ function scenarioState(){const s={};for(const f of share.FIELDS)s[f.id]=n(f.id);for(const t of share.TOGGLES)s[t+'-enabled']=get(t+'-enabled').checked;return s;}
+ function applySharedScenario(){
+  const hash=location.hash.slice(1);if(!hash.startsWith('v='))return;
+  const box=get('share-status');if(!box)return;
+  const d=share.decode(hash);box.hidden=false;
+  if(!d.ok){box.textContent='Ten link do scenariusza jest niepoprawny lub nieobsługiwany. Pokazujemy przykład początkowy.';return;}
+  form.reset();
+  for(const [id,v] of Object.entries(d.state)){const el=get(id);if(!el)continue;if(typeof v==='boolean')el.checked=v;else el.value=String(v);}
+  box.textContent='Otwarto udostępniony scenariusz'+(d.ignored.length?' (pominięto niepoprawne pola: '+d.ignored.join(', ')+')':'')+'. Możesz zmieniać dane — zmiany widzisz tylko Ty, link nadawcy pozostaje bez zmian.';
+ }
+ const shareButton=get('share-create');
+ if(shareButton)shareButton.addEventListener('click',()=>{
+  const feedback=get('share-feedback'),field=get('share-url');
+  if(!form.checkValidity()){feedback.textContent='Popraw dane w kalkulatorze, aby utworzyć link.';return;}
+  let link;try{link=location.origin+location.pathname+'#'+share.encode(scenarioState());}catch(e){feedback.textContent='Popraw dane w kalkulatorze, aby utworzyć link.';return;}
+  field.value=link;get('share-url-wrap').hidden=false;field.select();
+  const done=()=>{feedback.textContent='Link skopiowany. Zawiera tylko liczby z kalkulatora, bez danych osobowych.';};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(link).then(done,()=>{feedback.textContent='Skopiuj link z pola powyżej.';});else feedback.textContent='Skopiuj link z pola powyżej.';
+ });
+ window.addEventListener('hashchange',()=>{applySharedScenario();run();});
+ applySharedScenario();
  run();
 })();

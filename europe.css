@@ -126,3 +126,6 @@
 .grant-calendar.is-live p{font-size:14px;line-height:1.5;margin-bottom:16px}
 @media(max-width:900px){.lead-hero{grid-template-columns:1fr;gap:28px;padding-block:28px 40px}.lead-steps,.lead-tiles{grid-template-columns:1fr}.lead-check{columns:1}}
 @media(max-width:600px){.row2{grid-template-columns:1fr}.who-card{grid-template-columns:1fr;padding:24px}.lead-card{padding:20px}.cta-band{padding:22px}.cookie-bar{left:8px;right:8px;bottom:8px;padding:14px}.cookie-actions{width:100%}.cookie-btn{flex:1}}
+.calc-share{margin-top:22px;padding-top:18px;border-top:1px solid rgba(0,0,0,.12)}.calc-share .button{margin:10px 0}.calc-share input{width:100%;font-size:13px}.calc-share-status{margin-top:12px}
+.supplier-referral{border-top:1px solid #dce5dd;margin-top:1.25rem;padding-top:1rem;font-size:.9rem}
+.supplier-referral code{font-weight:700;overflow-wrap:anywhere}
