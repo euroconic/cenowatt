@@ -39,3 +39,6 @@
 @media(max-width:1100px){.header{height:auto}.nav{flex-wrap:wrap;padding-block:12px;gap:10px}.nav nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;height:auto;gap:4px}.nav nav>a{justify-content:center;min-height:35px;font-size:12px}.cars-hero{gap:25px}.cars-equation{padding:25px}.drive-grid{grid-template-columns:repeat(2,1fr)}html{scroll-padding-top:165px}.calc-result-panel{top:165px}}
 @media(max-width:700px){.cars-hero{grid-template-columns:1fr;margin-block:28px}.cars-hero h1{font-size:43px}.cars-equation{gap:13px}.cars-equation strong{font-size:29px}.drive-grid,.car-models,.car-scenarios,.cars-sources{grid-template-columns:1fr}.cars-section{padding-top:32px}.cars-big-insight{padding:25px}.cars-big-insight h3{font-size:35px}.cars-hero .hero-actions{margin-top:20px}.cars-next{padding:23px}}
 @media(max-width:640px){.nav nav{grid-template-columns:repeat(3,minmax(0,1fr))}.nav nav>a{font-size:11px;min-height:34px}html{scroll-padding-top:205px}}
+
+.supplier-referral{border-top:1px solid #dce5dd;margin-top:1.25rem;padding-top:1rem;font-size:.9rem}.supplier-referral code{font-weight:700;overflow-wrap:anywhere}
+.calc-share{margin-top:22px;padding-top:18px;border-top:1px solid rgba(0,0,0,.12)}.calc-share .button{margin:10px 0}.calc-share input{width:100%;font-size:13px}.calc-share-status{margin-top:12px}
