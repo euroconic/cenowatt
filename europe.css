@@ -44,3 +44,6 @@
 .calc-share{margin-top:22px;padding-top:18px;border-top:1px solid rgba(0,0,0,.12)}.calc-share .button{margin:10px 0}.calc-share input{width:100%;font-size:13px}.calc-share-status{margin-top:12px}
 
 .supplier-referral p{margin-bottom:.5rem}.supplier-referral .referral-disclosure{color:var(--ink)}
+
+.news-hero{margin:0 0 35px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}.news-hero img{display:block;width:100%;height:auto}.news-article .news-dates:has(+ .news-hero){margin-bottom:24px}.news-card-image{display:block;align-self:stretch;margin:-30px -30px 0;border-radius:22px 22px 0 0;overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg)}.news-card-image img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+@media(max-width:640px){.news-hero{border-radius:16px;margin-bottom:26px}.news-card-image{margin:-23px -23px 0;border-radius:22px 22px 0 0}}
